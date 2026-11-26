@@ -1,0 +1,47 @@
+# Deployment
+
+Findvora exports static files to `out/`. Cloudflare Workers Static Assets serves that directory using `wrangler.jsonc`. HTML routes use trailing slashes and unknown paths use the exported 404 page. The export includes the security headers from `public/_headers`.
+
+## Verify locally on Windows
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+npx.cmd --no-install wrangler deploy --dry-run
+```
+
+The dry run validates packaging locally. Use `npx.cmd --no-install wrangler dev` for a local preview of the static assets.
+
+## Connect the GitHub repository
+
+When ready to publish, open **Workers & Pages → Create application → Import a repository** and grant Cloudflare access to the private `findvora/findvora` repository. Select a Worker and enter these settings.
+
+| Field | Value |
+| --- | --- |
+| Git repository | `findvora/findvora` |
+| Worker name | `findvora`, matching `wrangler.jsonc` |
+| Production branch | `main` |
+| Root directory | Repository root (leave blank if the form supplies the default) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview builds | Disabled unless branch previews are wanted |
+| API token | Cloudflare-managed default |
+
+The assets directory is `./out` in Wrangler. In **Settings → Build → Build variables and secrets**, enter these plain-text variables before the production build.
+
+| Variable | Value |
+| --- | --- |
+| `NODE_VERSION` | `24` |
+| `NEXT_PUBLIC_SITE_URL` | The final HTTPS origin, without a path. Leave blank until the hostname is confirmed to keep the build out of search indexes. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | The published editorial email address, or leave unset. |
+| `NEXT_PUBLIC_AMAZON_ASSOCIATES_ACTIVE` | `false` until participation is active. |
+
+In **Settings → Domains & Routes**, add a custom domain if using one. Otherwise use the assigned `workers.dev` URL as the canonical origin once confirmed. Rebuild after setting or changing a public build variable. Check HTTPS, redirects, the 404 page, response headers, sitemap and canonical URLs after publishing.
+
+[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) · [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Build image and Node version](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+
+## Alternatives
+
+Cloudflare Pages and Netlify can also serve `out/` as a static artifact. Check current plan limits and commercial terms before selecting a host. Vercel Hobby targets personal use.
+
+[Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) · [Netlify plans](https://www.netlify.com/pricing/) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
