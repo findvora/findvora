@@ -1,16 +1,10 @@
-import Link from "next/link";
-import { BookOpen, Check, ListChecks, ShieldCheck } from "lucide-react";
-import {
-  CategoryCard,
-  Empty,
-  GuideCard,
-  ProductCard,
-  SearchForm,
-} from "@/components/ui";
-import { Disclosure } from "@/components/disclosure";
+import Image from "next/image";
+import { BookOpen, ShieldCheck, Target, Zap } from "lucide-react";
+import { CategoryCard, ProductCard, StaticLink } from "@/components/ui";
 import { metadata as pageMetadata, safeJsonLd } from "@/lib/seo";
 import { indexable, siteUrl } from "@/config/site";
 import { catalog } from "@/repositories/catalog";
+import "./home.css";
 
 export const metadata = pageMetadata(
   "Discover more. Shop smarter.",
@@ -18,12 +12,40 @@ export const metadata = pageMetadata(
   "/",
 );
 
+const buyingIdeas = [
+  {
+    name: "Wireless headphones",
+    description:
+      "Explore audio options for work, travel, and everyday listening.",
+    photo: "headphones",
+    href: "/categories/electronics/",
+  },
+  {
+    name: "Smartwatches",
+    description: "Start with the features that matter to your daily routine.",
+    photo: "watch",
+    href: "/categories/technology/",
+  },
+  {
+    name: "Mechanical keyboards",
+    description: "Compare layouts and connectivity for your desk.",
+    photo: "keyboard",
+    href: "/guides/choose-a-keyboard/",
+  },
+  {
+    name: "Smart security cameras",
+    description: "Explore connected devices for your home.",
+    photo: "camera",
+    href: "/categories/smart-home/",
+  },
+];
+
 export default function Home() {
   const categories = catalog.categories();
   const products = catalog.products();
   const articles = catalog.articles();
   return (
-    <>
+    <div className="home shell">
       {indexable && (
         <script
           type="application/ld+json"
@@ -36,131 +58,193 @@ export default function Home() {
           }}
         />
       )}
-      <section className="hero">
-        <div className="shell hero-inner">
-          <div>
-            <p className="eyebrow">Product discovery &amp; buying guides</p>
-            <h1>
-              Discover more.
-              <br />
-              <em>Shop smarter.</em>
-            </h1>
-            <p className="hero-copy">
-              Find the right fit for how you live and work. Explore practical
-              buying guides, compare features, and see what’s worth checking
-              before you buy.
-            </p>
-            <SearchForm id="hero-search" />
-          </div>
-          <div className="hero-visual" aria-hidden="true">
-            <div className="visual-grid" />
-            <div className="visual-panel">
-              <BookOpen size={28} />
-              <span className="visual-line wide" />
-              <span className="visual-line short" />
-              <div className="visual-item">
-                <Check size={17} />
-                <span>Find your fit</span>
-              </div>
-              <div className="visual-item">
-                <Check size={17} />
-                <span>Compare features</span>
-              </div>
-              <div className="visual-item">
-                <Check size={17} />
-                <span>Check the details</span>
-              </div>
-            </div>
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-art">
+          <Image
+            src="/brand/hero.webp"
+            alt=""
+            fill
+            sizes="(max-width: 700px) 100vw, 60vw"
+            preload
+          />
+        </div>
+        <div className="home-hero-copy">
+          <p className="eyebrow">Smart finds for everyday life</p>
+          <h1 id="home-title">
+            Discover more.
+            <br />
+            Shop <em>smarter.</em>
+          </h1>
+          <p>
+            Product recommendations, buying guides, and comparisons to help you
+            choose with confidence.
+          </p>
+          <div className="home-actions">
+            <StaticLink className="button" href="/products/">
+              Explore Products
+            </StaticLink>
+            <StaticLink className="button button-outline" href="/guides/">
+              <BookOpen size={17} aria-hidden="true" /> Browse Guides
+            </StaticLink>
           </div>
         </div>
       </section>
-      <div className="shell home-sections">
-        <section>
-          <div className="section-heading">
-            <h2>Shop by category</h2>
-            <Link className="text-link" href="/categories/">
-              All categories
-            </Link>
+
+      <section className="home-categories" aria-labelledby="home-categories">
+        <div className="section-heading">
+          <h2 id="home-categories">Explore by Category</h2>
+          <StaticLink className="text-link" href="/categories/">
+            View All Categories
+          </StaticLink>
+        </div>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="home-picks">
+        <div className="section-heading">
+          <div>
+            <h2 id="home-picks">
+              {products.length ? "Featured Picks" : "Featured Shopping Topics"}
+            </h2>
+            <p>
+              {products.length
+                ? "A selection from the Findvora catalog."
+                : "Start with a category or buying guide."}
+            </p>
           </div>
-          <div className="category-grid">
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
-          </div>
-        </section>
-        <section>
-          <div className="section-heading">
-            <h2>Recommended buying guides</h2>
-            <Link className="text-link" href="/guides/">
-              All buying guides
-            </Link>
-          </div>
-          <div className="card-grid two">
-            {articles.map((article) => (
-              <GuideCard
-                key={article.id}
-                article={article}
+          <StaticLink className="text-link" href="/products/">
+            View All Products
+          </StaticLink>
+        </div>
+        {products.length ? (
+          <div className="home-pick-grid">
+            {products.slice(0, 4).map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
                 category={categories.find(
-                  ({ id }) => id === article.categoryId,
+                  ({ id }) => id === product.categoryId,
                 )}
               />
             ))}
           </div>
-        </section>
-        <section>
-          <div className="section-heading">
-            <h2>Featured products</h2>
-            <Link className="text-link" href="/products/">
-              Browse catalog
-            </Link>
+        ) : (
+          <div className="home-pick-grid">
+            {buyingIdeas.map(({ name, description, photo, href }) => (
+              <article className="topic-card" key={name}>
+                <div className="topic-photo">
+                  <Image
+                    src={`/brand/pick-${photo}.webp`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 50vw, 25vw"
+                  />
+                </div>
+                <div className="topic-copy">
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <StaticLink
+                    href={href}
+                    className="topic-link"
+                    aria-label={`Explore ${name}`}
+                  >
+                    Explore Topic
+                  </StaticLink>
+                </div>
+              </article>
+            ))}
           </div>
-          {products.length ? (
-            <div className="card-grid">
-              {products.slice(0, 3).map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  category={categories.find(
-                    ({ id }) => id === product.categoryId,
-                  )}
-                />
-              ))}
-            </div>
-          ) : (
-            <Empty>
-              There are no published product picks yet. Explore the buying
-              guides while we build the catalog.
-            </Empty>
-          )}
-        </section>
-        <section className="feature-band">
-          <ListChecks size={34} aria-hidden="true" />
+        )}
+      </section>
+
+      <div className="home-promos">
+        <section
+          className="home-promo promo-guides"
+          aria-labelledby="promo-guides"
+        >
+          <Image
+            src="/brand/guides.webp"
+            alt=""
+            fill
+            sizes="(max-width: 700px) 100vw, 30vw"
+          />
           <div>
-            <h2>Compare side by side</h2>
-            <p>
-              See the differences in specifications, advantages, and trade-offs
-              before making a shortlist.
-            </p>
+            <p className="eyebrow">Buying guides</p>
+            <h2 id="promo-guides">
+              Make better
+              <br />
+              buying decisions
+            </h2>
+            <p>Know what to look for before you buy.</p>
+            <StaticLink className="button" href="/guides/">
+              Browse Guides
+            </StaticLink>
           </div>
-          <Link className="button" href="/compare/">
-            Compare products
-          </Link>
         </section>
-        <section className="feature-band editorial">
-          <ShieldCheck size={32} aria-hidden="true" />
+        <section
+          className="home-promo promo-compare"
+          aria-labelledby="promo-compare"
+        >
+          <div className="comparison-art" aria-hidden="true">
+            <Image
+              src="/brand/compare.webp"
+              alt=""
+              fill
+              sizes="(max-width: 700px) 60vw, 28vw"
+            />
+            <span>VS</span>
+          </div>
           <div>
-            <h2>How we evaluate products</h2>
-            <p>
-              We look at specifications, compatibility, and trade-offs. When
-              options are based on research, we describe them as such.
-            </p>
+            <p className="eyebrow">Product comparisons</p>
+            <h2 id="promo-compare">
+              Compare before
+              <br />
+              you buy
+            </h2>
+            <p>See key features and trade-offs side by side.</p>
+            <StaticLink className="button" href="/compare/">
+              Start Comparing
+            </StaticLink>
           </div>
-          <Link className="text-link" href="/about/">
-            Our editorial approach
-          </Link>
         </section>
-        <Disclosure />
       </div>
-    </>
+
+      <section className="home-why" aria-labelledby="home-why">
+        <h2 id="home-why">Why Findvora?</h2>
+        <StaticLink href="/about/">
+          <Target aria-hidden="true" />
+          <span>
+            <strong>Curated recommendations</strong>
+            <small>See our editorial approach.</small>
+          </span>
+        </StaticLink>
+        <StaticLink href="/affiliate-disclosure/">
+          <ShieldCheck aria-hidden="true" />
+          <span>
+            <strong>Helpful and transparent</strong>
+            <small>See how affiliate links work.</small>
+          </span>
+        </StaticLink>
+        <StaticLink href="/guides/">
+          <Zap aria-hidden="true" />
+          <span>
+            <strong>Save time</strong>
+            <small>Start with a practical buying guide.</small>
+          </span>
+        </StaticLink>
+      </section>
+      <nav className="home-reading" aria-label="Recommended reading">
+        <strong>Recommended guides</strong>
+        {articles.map(({ slug, title }) => (
+          <StaticLink key={slug} href={`/guides/${slug}/`}>
+            {title}
+          </StaticLink>
+        ))}
+      </nav>
+    </div>
   );
 }
