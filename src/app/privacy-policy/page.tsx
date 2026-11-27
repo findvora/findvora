@@ -1,20 +1,26 @@
 import { PageIntro } from "@/components/ui";
 import { metadata as pageMetadata } from "@/lib/seo";
+import { contactEmail } from "@/config/site";
 
-const title = "Privacy policy";
-const description = "How this version of Findvora handles information.";
+const title = "Privacy Policy";
+const description =
+  "How Findvora handles site requests, email correspondence, and links to other websites.";
 const sections = [
   [
     "Site use",
-    "Findvora currently serves static pages and does not offer accounts or collect form submissions. Search and comparison selections are reflected in the page URL and processed in your browser.",
+    "Findvora serves static pages without site accounts or contact forms. Search terms and comparison selections are processed in your browser and may appear in the page URL. Keep personal or sensitive information out of search queries.",
   ],
   [
     "Hosting and external links",
-    "The hosting provider may keep standard request logs. A marketplace or other external site you visit handles your information under its own policies.",
+    "Cloudflare delivers this site and may process request details such as your IP address, browser information, and requested URL to provide and protect the service. External sites handle your information under their own policies.",
   ],
   [
     "Analytics",
-    "This version of Findvora runs without advertising pixels or third-party analytics. We will update this notice before enabling services that collect visitor information.",
+    "Findvora currently has no advertising pixels or third-party analytics scripts.",
+  ],
+  [
+    "Email correspondence",
+    "If you email us, we receive your email address, message, and any information you choose to include. We use it to respond or review your request.",
   ],
 ];
 export const metadata = pageMetadata(title, description, "/privacy-policy/");
@@ -29,6 +35,16 @@ export default function EditorialPage() {
             <p>{body}</p>
           </section>
         ))}
+        <section>
+          <h2>Privacy questions</h2>
+          <p>
+            Email{" "}
+            <a className="text-link" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>{" "}
+            with questions about this policy.
+          </p>
+        </section>
       </div>
     </div>
   );

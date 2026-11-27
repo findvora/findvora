@@ -13,16 +13,15 @@ function origin(value: string | undefined) {
   } catch {}
   return null;
 }
-export const publicOrigin = origin(process.env.NEXT_PUBLIC_SITE_URL);
-export const siteUrl = publicOrigin ?? "http://localhost:3000";
-export const indexable = Boolean(
-  publicOrigin && process.env.NODE_ENV === "production",
-);
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
-export const contactEmail = /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)
-  ? email
-  : null;
+export const siteUrl = "https://shopfindvora.com";
+export const indexable =
+  process.env.NODE_ENV === "production" &&
+  origin(process.env.NEXT_PUBLIC_SITE_URL) === siteUrl;
+export const contactEmail = "findvora@gmail.com";
+export const affiliatesEnabled =
+  process.env.NEXT_PUBLIC_AFFILIATES_ENABLED === "true";
 export const amazonActive =
+  affiliatesEnabled &&
   process.env.NEXT_PUBLIC_AMAZON_ASSOCIATES_ACTIVE === "true";
 export const locale = "en-US";
 export const currency = "USD";

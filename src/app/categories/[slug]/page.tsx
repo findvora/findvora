@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props) {
     category.name,
     category.description,
     `/categories/${category.slug}/`,
+    catalogView.categoryHasContent(category.id),
   );
 }
 export default async function CategoryPage({ params }: Props) {

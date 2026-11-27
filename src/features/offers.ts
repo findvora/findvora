@@ -1,4 +1,4 @@
-import { amazonActive } from "@/config/site";
+import { affiliatesEnabled, amazonActive } from "@/config/site";
 import {
   externalUrl,
   type Merchant,
@@ -27,12 +27,13 @@ export function commercialOffers(
     }
     if (!owned(offer.destinationUrl)) return [];
     const sponsored =
+      affiliatesEnabled &&
       merchant.status === "active" &&
       (merchant.id !== "amazon-us" || amazonActive) &&
       Boolean(offer.affiliateUrl && owned(offer.affiliateUrl));
     return [
       {
-        offer,
+        offer: { ...offer, affiliateUrl: null },
         merchant,
         href: sponsored ? offer.affiliateUrl! : offer.destinationUrl,
         sponsored,

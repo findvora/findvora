@@ -18,8 +18,16 @@ export function metadata(
       siteName: "Findvora",
       locale: "en_US",
       type: "website",
+      images: [
+        { url: "/brand/logo.png", width: 1774, height: 887, alt: "Findvora" },
+      ],
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/brand/logo.png"],
+    },
     robots: { index: indexable && allowIndex, follow: indexable && allowIndex },
   };
 }

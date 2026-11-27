@@ -1,21 +1,17 @@
-import { PageIntro } from "@/components/ui";
+import { PageIntro, StaticLink } from "@/components/ui";
 import { metadata as pageMetadata } from "@/lib/seo";
 
 const title = "About Findvora";
 const description =
-  "Buying advice for US shoppers who want to understand their options.";
+  "Learn how Findvora researches buying guides and compares product features for US shoppers.";
 const sections = [
   [
     "Our editorial process",
-    "We start with the needs a product is designed to address. We compare documented specifications, compatibility, and trade-offs, and distinguish research from hands-on testing when we have conducted it.",
+    "Our buying guides explain what to look for and which trade-offs matter. We use documented specifications and compatibility information, and identify any hands-on testing explicitly when it informs an article.",
   ],
   [
     "What we verify",
-    "We verify the source and date before publishing marketplace prices or availability. We correct or remove information that we can no longer substantiate.",
-  ],
-  [
-    "How we make money",
-    "Findvora may receive a commission from qualifying purchases through affiliate links. Marketplace links identify the store where the purchase takes place.",
+    "Before publishing a price or stock claim, we check its source and when it was verified. We welcome corrections when information is inaccurate or out of date.",
   ],
 ];
 export const metadata = pageMetadata(title, description, "/about/");
@@ -30,6 +26,20 @@ export default function EditorialPage() {
             <p>{body}</p>
           </section>
         ))}
+        <section>
+          <h2>Commercial relationships</h2>
+          <p>
+            See our{" "}
+            <StaticLink className="text-link" href="/affiliate-disclosure/">
+              affiliate disclosure
+            </StaticLink>{" "}
+            for our current status, or{" "}
+            <StaticLink className="text-link" href="/contact/">
+              contact us
+            </StaticLink>{" "}
+            with an editorial correction.
+          </p>
+        </section>
       </div>
     </div>
   );

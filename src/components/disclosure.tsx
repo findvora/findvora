@@ -1,10 +1,14 @@
-import Link from "next/link";
-import { amazonActive } from "@/config/site";
+import { StaticLink } from "@/components/ui";
+import { affiliatesEnabled, amazonActive } from "@/config/site";
 export function Disclosure() {
   return (
     <p className="disclosure">
-      Findvora may earn a commission when you buy through an affiliate link.{" "}
-      <Link href="/affiliate-disclosure/">Affiliate disclosure</Link>
+      {affiliatesEnabled
+        ? "Findvora may earn a commission when you buy through an affiliate link."
+        : "Findvora does not currently use affiliate links."}{" "}
+      <StaticLink href="/affiliate-disclosure/">
+        Affiliate disclosure
+      </StaticLink>
       {amazonActive && (
         <> As an Amazon Associate I earn from qualifying purchases.</>
       )}

@@ -5,7 +5,12 @@ import { catalog, catalogView } from "@/repositories/catalog";
 const title = "Products";
 const description =
   "Browse the Findvora catalog by category, marketplace, or product name.";
-export const metadata = pageMetadata(title, description, "/products/");
+export const metadata = pageMetadata(
+  title,
+  description,
+  "/products/",
+  catalog.products().length > 0,
+);
 export default function ProductsPage() {
   return (
     <div className="shell page-content">

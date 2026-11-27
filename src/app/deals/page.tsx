@@ -6,7 +6,7 @@ import { catalog } from "@/repositories/catalog";
 const title = "Verified deals";
 const description =
   "Find marketplace offers with recently verified pricing and availability.";
-export const metadata = pageMetadata(title, description, "/deals/");
+export const metadata = pageMetadata(title, description, "/deals/", false);
 export default function DealsPage() {
   const offers = catalog.products().flatMap((product) =>
     commercialOffers(product, catalog.merchants()).map((entry) => ({

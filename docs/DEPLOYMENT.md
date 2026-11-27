@@ -16,27 +16,27 @@ The dry run validates packaging locally. Use `npx.cmd --no-install wrangler dev`
 
 When ready to publish, open **Workers & Pages → Create application → Import a repository** and grant Cloudflare access to the private `findvora/findvora` repository. Select a Worker and enter these settings.
 
-| Field | Value |
-| --- | --- |
-| Git repository | `findvora/findvora` |
-| Worker name | `findvora`, matching `wrangler.jsonc` |
-| Production branch | `main` |
-| Root directory | Repository root (leave blank if the form supplies the default) |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Preview builds | Disabled unless branch previews are wanted |
-| API token | Cloudflare-managed default |
+| Field             | Value                                                          |
+| ----------------- | -------------------------------------------------------------- |
+| Git repository    | `findvora/findvora`                                            |
+| Worker name       | `findvora`, matching `wrangler.jsonc`                          |
+| Production branch | `main`                                                         |
+| Root directory    | Repository root (leave blank if the form supplies the default) |
+| Build command     | `npm run build`                                                |
+| Deploy command    | `npx wrangler deploy`                                          |
+| Preview builds    | Disabled unless branch previews are wanted                     |
+| API token         | Cloudflare-managed default                                     |
 
 The assets directory is `./out` in Wrangler. In **Settings → Build → Build variables and secrets**, enter these plain-text variables before the production build.
 
-| Variable | Value |
-| --- | --- |
-| `NODE_VERSION` | `24` |
-| `NEXT_PUBLIC_SITE_URL` | The final HTTPS origin, without a path. Leave blank until the hostname is confirmed to keep the build out of search indexes. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | The published editorial email address, or leave unset. |
-| `NEXT_PUBLIC_AMAZON_ASSOCIATES_ACTIVE` | `false` until participation is active. |
+| Variable                               | Value                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `NODE_VERSION`                         | `24`                                                                                                  |
+| `NEXT_PUBLIC_SITE_URL`                 | `https://shopfindvora.com` in production. Leave unset in previews to keep them out of search indexes. |
+| `NEXT_PUBLIC_AFFILIATES_ENABLED`       | `false` until Findvora authorizes activation.                                                         |
+| `NEXT_PUBLIC_AMAZON_ASSOCIATES_ACTIVE` | `false` until participation is active and Findvora authorizes activation.                             |
 
-In **Settings → Domains & Routes**, add a custom domain if using one. Otherwise use the assigned `workers.dev` URL as the canonical origin once confirmed. Rebuild after setting or changing a public build variable. Check HTTPS, redirects, the 404 page, response headers, sitemap and canonical URLs after publishing.
+In **Settings → Domains & Routes**, confirm the custom domain `shopfindvora.com` is assigned to the Worker. The canonical domain and public contact `findvora@gmail.com` are defined in `src/config/site.ts`. Rebuild after setting or changing a public build variable. Check HTTPS, redirects, the 404 page, response headers, sitemap and canonical URLs after publishing.
 
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) · [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Build image and Node version](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 

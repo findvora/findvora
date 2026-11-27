@@ -50,6 +50,15 @@ export const catalog: CatalogRepository = {
 };
 
 export const catalogView = {
+  categoryHasContent: (categoryId: string) =>
+    catalog.articles().some((article) => article.categoryId === categoryId) ||
+    catalog
+      .products()
+      .some(
+        (product) =>
+          product.categoryId === categoryId &&
+          product.editorialStatus === "published",
+      ),
   products: (forCategory?: string) =>
     catalog
       .products()

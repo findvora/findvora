@@ -1,8 +1,8 @@
 import { PageIntro } from "@/components/ui";
 import { metadata as pageMetadata } from "@/lib/seo";
 
-import { Disclosure } from "@/components/disclosure";
-const title = "Affiliate disclosure";
+import { affiliatesEnabled, amazonActive } from "@/config/site";
+const title = "Affiliate Disclosure";
 const description = "How commercial relationships may fund Findvora.";
 const sections = [
   [
@@ -28,7 +28,17 @@ export default function EditorialPage() {
     <div className="shell page-content">
       <PageIntro title={title} description={description} />
       <div className="prose-copy">
-        <Disclosure />
+        <section>
+          <h2>Current status</h2>
+          <p>
+            {affiliatesEnabled
+              ? "Some marketplace links may be affiliate links. We disclose them near the link."
+              : "Affiliate links are currently disabled. Findvora does not earn affiliate commissions from links on the site."}
+          </p>
+          {amazonActive && (
+            <p>As an Amazon Associate I earn from qualifying purchases.</p>
+          )}
+        </section>
         {sections.map(([heading, body]) => (
           <section key={heading}>
             <h2>{heading}</h2>

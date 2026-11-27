@@ -19,15 +19,11 @@ export default function EditorialPage() {
       <div className="prose-copy">
         <section>
           <h2>Email</h2>
-          {contactEmail ? (
-            <p>
-              <a className="text-link" href={`mailto:${contactEmail}`}>
-                {contactEmail}
-              </a>
-            </p>
-          ) : (
-            <p>An editorial email address has not been published yet.</p>
-          )}
+          <p>
+            <a className="text-link" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+          </p>
         </section>
 
         {sections.map(([heading, body]) => (

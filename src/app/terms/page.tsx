@@ -1,7 +1,7 @@
-import { PageIntro } from "@/components/ui";
+import { PageIntro, StaticLink } from "@/components/ui";
 import { metadata as pageMetadata } from "@/lib/seo";
 
-const title = "Terms of use";
+const title = "Terms of Use";
 const description =
   "Conditions for using Findvora’s shopping guides and catalog.";
 const sections = [
@@ -11,11 +11,7 @@ const sections = [
   ],
   [
     "Purchases",
-    "Orders, payment, shipping, returns, and warranties are handled by the seller or marketplace.",
-  ],
-  [
-    "Corrections",
-    "See the Contact page for correction requests and questions about this site.",
+    "Findvora publishes shopping information. The seller or marketplace handles orders, payment, shipping, returns, and warranties under its own terms. Contact the seller for help with an order.",
   ],
 ];
 export const metadata = pageMetadata(title, description, "/terms/");
@@ -30,6 +26,16 @@ export default function EditorialPage() {
             <p>{body}</p>
           </section>
         ))}
+        <section>
+          <h2>Questions and corrections</h2>
+          <p>
+            Use the{" "}
+            <StaticLink className="text-link" href="/contact/">
+              Contact page
+            </StaticLink>{" "}
+            to ask about these terms or report an error.
+          </p>
+        </section>
       </div>
     </div>
   );
