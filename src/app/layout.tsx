@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { House, Scale } from "lucide-react";
-import { catalog } from "@/repositories/catalog";
+import { catalogView } from "@/repositories/catalog";
 import { locale, siteUrl } from "@/config/site";
-import {
-  CategoryIcon,
-  SearchForm,
-  StaticLink,
-  Wordmark,
-} from "@/components/ui";
+import { SearchForm, StaticLink, Wordmark } from "@/components/ui";
 import { Disclosure } from "@/components/disclosure";
+import { AnalyticsConsent } from "@/components/analytics-consent";
+import { MainNav } from "@/components/main-nav";
 import "./globals.css";
+import "./home.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,8 +18,9 @@ export const metadata: Metadata = {
 const navigation = [
   ["Products", "/products/"],
   ["Categories", "/categories/"],
-  ["Deals", "/deals/"],
+  ...(catalogView.hasVerifiedDeals() ? [["Deals", "/deals/"]] : []),
   ["Buying Guides", "/guides/"],
+  ["Tools", "/tools/"],
   ["Compare", "/compare/"],
 ];
 const company = [
@@ -46,25 +44,9 @@ export default function RootLayout({
           <div className="shell header-main">
             <Wordmark />
             <SearchForm id="header-search" />
-            <StaticLink className="header-compare" href="/compare/">
-              <Scale size={19} aria-hidden="true" /> Compare
-            </StaticLink>
           </div>
           <div className="header-nav">
-            <nav className="shell nav-row" aria-label="Shop by category">
-              <StaticLink className="nav-home" href="/">
-                <House size={18} aria-hidden="true" /> Home
-              </StaticLink>
-              {catalog.categories().map((category) => (
-                <StaticLink
-                  key={category.id}
-                  href={`/categories/${category.slug}/`}
-                >
-                  <CategoryIcon icon={category.icon} />
-                  {category.name}
-                </StaticLink>
-              ))}
-            </nav>
+            <MainNav />
           </div>
         </header>
         <main id="main" tabIndex={-1}>
@@ -77,8 +59,8 @@ export default function RootLayout({
                 <Wordmark />
                 <p className="footer-slogan">Discover more. Shop smarter.</p>
                 <p>
-                  Product recommendations, buying guides, and comparisons to
-                  help you shop with confidence.
+                  Practical storage ideas, buying guides, and tools for a more
+                  organized home.
                 </p>
               </div>
               <nav aria-label="Explore Findvora">
@@ -99,20 +81,18 @@ export default function RootLayout({
               </nav>
               <nav aria-label="Popular categories">
                 <h2>Categories</h2>
-                {catalog
-                  .categories()
-                  .slice(0, 4)
-                  .map((category) => (
-                    <StaticLink
-                      key={category.id}
-                      href={`/categories/${category.slug}/`}
-                    >
-                      {category.name}
-                    </StaticLink>
-                  ))}
+                {catalogView.commercialCategories().map((category) => (
+                  <StaticLink
+                    key={category.id}
+                    href={`/categories/${category.slug}/`}
+                  >
+                    {category.name}
+                  </StaticLink>
+                ))}
               </nav>
             </div>
             <Disclosure />
+            <AnalyticsConsent />
           </div>
         </footer>
       </body>

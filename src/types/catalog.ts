@@ -21,6 +21,14 @@ export const merchantOfferSchema = z.object({
 });
 export const productSchema = z.object({
   id,
+  asin: z
+    .string()
+    .regex(/^[A-Z0-9]{10}$/)
+    .optional(),
+  subcategory: z.string().optional(),
+  keywords: z.array(z.string()).optional(),
+  useCases: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
   slug: id.refine((value) => value !== "catalog-unavailable"),
   name: z.string(),
   description: z.string(),
@@ -68,6 +76,18 @@ export const articleSchema = z.object({
   publishedAt: timestamp,
   updatedAt: timestamp,
   seoMetadata: z.object({ title: z.string(), description: z.string() }),
+  relatedAsins: z.array(z.string()).optional(),
+  internalLinks: z
+    .array(
+      z.object({
+        label: z.string(),
+        path: z.string().regex(/^\/(?!\/)[a-z0-9/-]*$/),
+      }),
+    )
+    .optional(),
+  references: z
+    .array(z.object({ label: z.string(), url: externalUrl }))
+    .optional(),
 });
 export const affiliateLinkSchema = z.object({
   id,
@@ -88,10 +108,25 @@ export type AffiliateLink = z.infer<typeof affiliateLinkSchema>;
 
 export type ProductCardData = Pick<
   Product,
-  "id" | "slug" | "name" | "description" | "categoryId" | "editorialStatus"
->;
+  | "id"
+  | "slug"
+  | "name"
+  | "description"
+  | "categoryId"
+  | "editorialStatus"
+  | "brand"
+  | "images"
+  | "specifications"
+  | "pros"
+  | "cons"
+  | "useCases"
+  | "asin"
+  | "featured"
+> & {
+  cta?: { href: string; name: string; merchantId: string; sponsored: boolean };
+};
 export type CatalogItem = ProductCardData &
-  Pick<Product, "updatedAt"> & {
+  Pick<Product, "updatedAt" | "subcategory" | "keywords"> & {
     merchantOffers: Pick<MerchantOffer, "isActive" | "merchantId">[];
   };
 export type ComparisonItem = Pick<

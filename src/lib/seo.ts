@@ -5,8 +5,17 @@ export function metadata(
   description: string,
   path: string,
   allowIndex = true,
+  image?: { src: string; alt: string; width: number; height: number },
 ): Metadata {
   const url = new URL(path, siteUrl);
+  const preview = image
+    ? {
+        url: image.src,
+        width: image.width,
+        height: image.height,
+        alt: image.alt,
+      }
+    : { url: "/brand/logo.png", width: 1774, height: 887, alt: "Findvora" };
   return {
     title,
     description,
@@ -18,15 +27,13 @@ export function metadata(
       siteName: "Findvora",
       locale: "en_US",
       type: "website",
-      images: [
-        { url: "/brand/logo.png", width: 1774, height: 887, alt: "Findvora" },
-      ],
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/brand/logo.png"],
+      images: [preview.url],
     },
     robots: { index: indexable && allowIndex, follow: indexable && allowIndex },
   };

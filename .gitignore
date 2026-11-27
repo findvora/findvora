@@ -7,6 +7,7 @@ next-env.d.ts
 !.env.example
 *.log
 .npm-cache/
+.research/
 .wrangler/
 .dev.vars*
 .aws/

@@ -1,5 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
+import { indexable, siteUrl } from "@/config/site";
+import { safeJsonLd } from "@/lib/seo";
+import { MerchantLink } from "@/components/analytics";
+import { EditorialScene, guideScenes } from "@/components/editorial-scene";
 import {
   Laptop,
   Headphones,
@@ -97,14 +100,35 @@ export function PageIntro({
   title,
   description,
   crumbs,
+  path,
 }: {
   title: string;
   description: string;
   crumbs?: { name: string; href?: string }[];
+  path?: string;
 }) {
+  const trail = crumbs ?? [{ name: title }];
   return (
     <div className="page-intro">
-      <Breadcrumbs crumbs={crumbs ?? [{ name: title }]} />
+      <Breadcrumbs crumbs={trail} />
+      {indexable && path && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: safeJsonLd({
+              "@type": "BreadcrumbList",
+              itemListElement: [{ name: "Home", href: "/" }, ...trail].map(
+                ({ name, href }, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name,
+                  item: new URL(href ?? path, siteUrl).href,
+                }),
+              ),
+            }),
+          }}
+        />
+      )}
       <h1>{title}</h1>
       <p>{description}</p>
     </div>
@@ -133,18 +157,77 @@ export function ProductCard({
   product: ProductCardData;
   category?: Category;
 }) {
+  const image = product.images[0];
+  const dimensions = Object.entries(product.specifications).filter(([name]) =>
+    /^(dimensions|width|height|depth)$/i.test(name),
+  );
   return (
     <article className="card product-card">
-      <span className="category-icon">
-        <CategoryIcon icon={category?.icon ?? ""} />
-      </span>
+      {image ? (
+        <Image
+          className="catalog-card-image"
+          src={image.src}
+          alt={image.alt}
+          width={400}
+          height={240}
+          sizes="(max-width: 700px) 90vw, 360px"
+        />
+      ) : (
+        <span className="product-media-placeholder">
+          <CategoryIcon icon={category?.icon ?? ""} />
+        </span>
+      )}
       {product.editorialStatus === "demo" && <span className="tag">Demo</span>}
       <h3>
         <StaticLink href={`/products/${product.slug}/`}>
           {product.name}
         </StaticLink>
       </h3>
+      <p className="guide-label">{product.brand}</p>
       <p>{product.description}</p>
+      {dimensions.length > 0 && (
+        <dl>
+          {dimensions.map(([name, value]) => (
+            <div key={name}>
+              <dt className="font-bold">{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {product.useCases?.[0] && (
+        <p>
+          <strong>Use case</strong> · {product.useCases[0]}
+        </p>
+      )}
+      {product.pros[0] && (
+        <p>
+          <strong>Benefit</strong> · {product.pros[0]}
+        </p>
+      )}
+      {product.cons[0] && (
+        <p>
+          <strong>Consideration</strong> · {product.cons[0]}
+        </p>
+      )}
+      {product.cta && (
+        <div className="stack">
+          {product.cta.sponsored && (
+            <p className="disclosure">
+              Findvora may earn a commission from qualifying purchases.
+            </p>
+          )}
+          <div>
+            <MerchantLink
+              {...product.cta}
+              productId={product.id}
+              asin={product.asin}
+              category={product.categoryId}
+              placement="product_card"
+            />
+          </div>
+        </div>
+      )}
       <StaticLink
         className="text-link"
         href={`/compare/?products=${encodeURIComponent(product.slug)}`}
@@ -161,19 +244,33 @@ export function GuideCard({
   article: Article;
   category?: Category;
 }) {
+  const words = [article.excerpt, ...article.content.map(({ body }) => body)]
+    .join(" ")
+    .trim()
+    .split(/\s+/).length;
+  const readingTime = Math.max(1, Math.ceil(words / 200));
+  const scene = guideScenes[article.slug];
   return (
     <article className="card guide-card">
-      <span className="category-icon">
-        <CategoryIcon icon={category?.icon ?? ""} />
-      </span>
-      <p className="eyebrow">{category?.name ?? "Shopping guide"}</p>
+      {scene ? (
+        <EditorialScene scene={scene} />
+      ) : (
+        <span className="category-icon">
+          <CategoryIcon icon={category?.icon ?? ""} />
+        </span>
+      )}
+      <p className="guide-label">
+        {category?.name ?? "Shopping guide"} · {readingTime} min read
+      </p>
       <h3>
-        <Link href={`/guides/${article.slug}/`}>{article.title}</Link>
+        <StaticLink href={`/guides/${article.slug}/`}>
+          {article.title}
+        </StaticLink>
       </h3>
       <p>{article.excerpt}</p>
-      <Link className="text-link" href={`/guides/${article.slug}/`}>
+      <StaticLink className="text-link" href={`/guides/${article.slug}/`}>
         Read the guide
-      </Link>
+      </StaticLink>
     </article>
   );
 }

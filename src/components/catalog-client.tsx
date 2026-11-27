@@ -59,16 +59,31 @@ export function CatalogClient({
     params.get("sort") === "newest" || params.get("sort") === "name-desc"
       ? params.get("sort")!
       : "";
-  const results = filterProducts(products, { q, category, merchant, sort });
+  const subcategories = [
+    ...new Set(products.flatMap((p) => (p.subcategory ? [p.subcategory] : []))),
+  ].sort();
+  const subcategory =
+    subcategories.find((value) => value === params.get("subcategory")) ?? "";
+  const results = filterProducts(products, {
+    q,
+    category,
+    subcategory,
+    merchant,
+    sort,
+  });
   const pageCount = Math.max(1, Math.ceil(results.length / 9));
   const page = Math.min(
     pageCount,
     Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1),
   );
   useEffect(() => {
-    if (searchPage && q.trim())
-      track({ name: "search", resultCount: results.length });
-  }, [searchPage, q, results.length]);
+    if (q.trim())
+      track({ name: "product_search", resultCount: results.length });
+  }, [q, results.length, searchPage]);
+  useEffect(() => {
+    if ((!categoryId && category) || subcategory || merchant || sort)
+      track({ name: "product_filter", category, subcategory, merchant, sort });
+  }, [category, categoryId, subcategory, merchant, sort]);
   function paginate(next: number) {
     params.set("page", String(next));
     updateQuery(params);
@@ -77,7 +92,7 @@ export function CatalogClient({
     <div className="stack">
       <form
         className="filters"
-        key={JSON.stringify([q, category, merchant, sort])}
+        key={JSON.stringify([q, category, subcategory, merchant, sort])}
         onSubmit={(event) => {
           event.preventDefault();
           const values = new URLSearchParams();
@@ -105,6 +120,17 @@ export function CatalogClient({
             </select>
           </label>
         )}
+        {subcategories.length > 0 && (
+          <label>
+            Subcategory
+            <select name="subcategory" defaultValue={subcategory}>
+              <option value="">All subcategories</option>
+              {subcategories.map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           Marketplace
           <select name="merchant" defaultValue={merchant}>
@@ -128,7 +154,11 @@ export function CatalogClient({
           <button className="button" type="submit">
             Apply filters
           </button>
-          {(q || merchant || sort || (!categoryId && category)) && (
+          {(q ||
+            subcategory ||
+            merchant ||
+            sort ||
+            (!categoryId && category)) && (
             <button
               className="text-link"
               type="button"

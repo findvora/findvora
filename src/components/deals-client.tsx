@@ -1,9 +1,8 @@
 "use client";
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { MerchantLink } from "./analytics";
 import { Disclosure } from "./disclosure";
-import { Empty } from "./ui";
+import { Empty, StaticLink } from "./ui";
 import { verifiedDeal } from "@/features/offers";
 import type { MerchantOffer } from "@/types/catalog";
 import { currency, locale } from "@/config/site";
@@ -13,7 +12,13 @@ type Deal = {
   merchant: { id: string; name: string };
   href: string;
   sponsored: boolean;
-  product: { id: string; slug: string; name: string };
+  product: {
+    id: string;
+    slug: string;
+    name: string;
+    asin?: string;
+    category?: string;
+  };
 };
 function subscribe(callback: () => void) {
   const timer = window.setInterval(callback, 30_000);
@@ -33,7 +38,9 @@ export function DealsClient({ offers }: { offers: Deal[] }) {
         {deals.map(({ merchant, offer, href, sponsored, product }) => (
           <article className="card" key={offer.id}>
             <h2>
-              <Link href={`/products/${product.slug}/`}>{product.name}</Link>
+              <StaticLink href={`/products/${product.slug}/`}>
+                {product.name}
+              </StaticLink>
             </h2>
             <p>
               <strong>{format.format(offer.price!)}</strong>{" "}
@@ -56,6 +63,9 @@ export function DealsClient({ offers }: { offers: Deal[] }) {
                 sponsored={sponsored}
                 productId={product.id}
                 merchantId={merchant.id}
+                asin={product.asin}
+                category={product.category}
+                placement="deals"
               />
             </div>
           </article>

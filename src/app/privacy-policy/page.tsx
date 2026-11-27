@@ -16,7 +16,7 @@ const sections = [
   ],
   [
     "Analytics",
-    "Findvora currently has no advertising pixels or third-party analytics scripts.",
+    "Findvora does not use advertising pixels. If Google Analytics is available, it runs only when you opt in using Analytics preferences. This choice is stored in your browser and can be withdrawn from the footer.",
   ],
   [
     "Email correspondence",

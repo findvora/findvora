@@ -1,10 +1,9 @@
 "use client";
-import Link from "next/link";
 import { useEffect } from "react";
 import { track } from "@/services/analytics";
 import type { ComparisonItem } from "@/types/catalog";
 import { updateQuery, useQuery } from "./catalog-client";
-import { Empty } from "./ui";
+import { Empty, StaticLink } from "./ui";
 
 export function CompareClient({
   products,
@@ -97,12 +96,12 @@ export function CompareClient({
                 <th scope="col">Attribute</th>
                 {selected.map((product) => (
                   <th scope="col" key={product.id}>
-                    <Link
+                    <StaticLink
                       className="text-link"
                       href={`/products/${product.slug}/`}
                     >
                       {product.name}
-                    </Link>
+                    </StaticLink>
                     {product.editorialStatus === "demo" && <span> (Demo)</span>}
                   </th>
                 ))}

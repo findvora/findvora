@@ -17,12 +17,18 @@ export function MerchantLink({
   sponsored,
   productId,
   merchantId,
+  asin,
+  category,
+  placement = "product_detail",
 }: {
   href: string;
   name: string;
   sponsored: boolean;
   productId: string;
   merchantId: string;
+  asin?: string;
+  category?: string;
+  placement?: "product_detail" | "deals" | "product_card";
 }) {
   return (
     <a
@@ -32,10 +38,18 @@ export function MerchantLink({
       rel={sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}
       onClick={() => {
         if (sponsored)
-          track({ name: "affiliate_click", productId, merchantId });
+          track({
+            name: "affiliate_click",
+            productId,
+            asin,
+            category,
+            provider: merchantId,
+            placement,
+          });
       }}
     >
-      View at {name} <span className="sr-only">(opens in a new tab)</span>
+      {merchantId === "amazon-us" ? "View on Amazon" : `View at ${name}`}{" "}
+      <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
 }

@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #081b35;
+  --navy: #202d29;
   --emerald: #059669;
-  --green: #047857;
-  --surface: #f8fafc;
+  --green: #365c48;
+  --surface: #faf8f3;
+  --sand: #e9e0d2;
+  --sage: #a8b5a2;
   --ink: #1e293b;
-  --muted: #526277;
-  --border: #e2e8f0;
+  --muted: #4b5a51;
+  --border: #ded9ce;
 }
 body {
   margin: 0;
-  background: #fcfdfd;
+  background: var(--surface);
   color: var(--ink);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
@@ -81,7 +83,7 @@ button {
   background: white;
 }
 .brand-strip {
-  background: #061828;
+  background: #233c31;
   color: white;
   padding: 0.28rem 1rem;
   text-align: center;
@@ -90,7 +92,7 @@ button {
 }
 .header-main {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 2.1fr) 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
   align-items: center;
   gap: 1rem;
   padding-block: 0.55rem;
@@ -104,43 +106,8 @@ button {
   height: auto;
   border-radius: 0.28rem;
 }
-.header-compare {
-  justify-self: end;
-  color: var(--navy);
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
 .header-nav {
   border-block: 1px solid var(--border);
-}
-.nav-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.44rem 0.25rem;
-  overflow-x: auto;
-  font-weight: 700;
-  font-size: 0.82rem;
-}
-.nav-row a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.36rem;
-  border-radius: 0.5rem;
-  padding: 0.4rem 0.5rem;
-  white-space: nowrap;
-}
-.nav-row svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--green);
-}
-.nav-row .nav-home {
-  background: #def5ec;
-  color: #065f46;
 }
 .header-main .search-form {
   width: 100%;
@@ -156,7 +123,6 @@ button {
 .header-main .search-form button:hover {
   background: #c2efdc;
 }
-.nav-row a:hover,
 .text-link:hover {
   color: var(--green);
   text-decoration: underline;
@@ -276,7 +242,7 @@ button {
   background: #fef3c7;
 }
 .site-footer {
-  background: #061828;
+  background: #233c31;
   color: white;
   padding-block: 2.5rem 1.75rem;
 }
@@ -285,7 +251,7 @@ button {
   background: white;
 }
 .site-footer .footer-slogan {
-  color: #55e4a6;
+  color: #d5e5ca;
   font-weight: 700;
   margin-block: 0.3rem;
 }

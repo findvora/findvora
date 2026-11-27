@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/categories/",
     "/guides/",
+    "/tools/",
+    "/tools/cabinet-organizer-fit-calculator/",
     "/about/",
     "/contact/",
     "/privacy-policy/",
@@ -18,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (catalog.products().length > 1) pages.push("/compare/");
   return [
     ...pages.map((path) => ({ url: new URL(path, siteUrl).href })),
-    ...catalog
-      .categories()
+    ...catalogView
+      .commercialCategories()
       .filter(({ id }) => catalogView.categoryHasContent(id))
       .map(({ slug }) => ({
         url: new URL(`/categories/${slug}/`, siteUrl).href,
       })),
-    ...catalog.articles().map(({ slug, updatedAt }) => ({
+    ...catalogView.editorialGuides().map(({ slug, updatedAt }) => ({
       url: new URL(`/guides/${slug}/`, siteUrl).href,
       lastModified: updatedAt,
     })),

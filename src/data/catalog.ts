@@ -2,6 +2,22 @@ import type { Article, Category, Merchant, Product } from "@/types/catalog";
 
 export const categories: Category[] = [
   {
+    id: "home-organization",
+    slug: "home-organization",
+    name: "Home Organization",
+    icon: "house",
+    description:
+      "Measure cabinets, work around plumbing, and plan storage for compact spaces.",
+  },
+  {
+    id: "kitchen-solutions",
+    slug: "kitchen-solutions",
+    name: "Kitchen Solutions",
+    icon: "house",
+    description:
+      "Organize cookware, pantry staples, and work surfaces in small kitchens.",
+  },
+  {
     id: "technology",
     slug: "technology",
     name: "Technology",
@@ -65,11 +81,10 @@ export const merchants: Merchant[] = [
     website: "https://www.amazon.com",
     affiliateNetwork: "Amazon Associates",
     country: "US",
-    status: "inactive",
+    status: "active",
     commission: null,
   },
 ];
-export const publishedProducts: Product[] = [];
 const date = "2026-11-26T00:00:00.000Z";
 function example(
   id: string,

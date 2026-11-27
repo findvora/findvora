@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StaticLink } from "@/components/ui";
 import { PageIntro } from "@/components/ui";
 export default function NotFound() {
   return (
@@ -8,9 +8,9 @@ export default function NotFound() {
         description="This page may have moved, or the link may be out of date."
       />
       <div>
-        <Link className="button" href="/">
+        <StaticLink className="button" href="/">
           Return home
-        </Link>
+        </StaticLink>
       </div>
     </div>
   );

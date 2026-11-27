@@ -1,12 +1,10 @@
 import "server-only";
-import { commercialOffers } from "@/features/offers";
-import {
-  articles,
-  categories,
-  demoProducts,
-  merchants,
-  publishedProducts,
-} from "@/data/catalog";
+import { commercialOffers, verifiedDeal } from "@/features/offers";
+import { articles, categories, demoProducts, merchants } from "@/data/catalog";
+import { pilotProducts } from "@/data/pilot-products";
+import { projectPilot, validatePilotCatalog } from "@/features/pilot-catalog";
+import { projectGuide, guidePlans } from "@/data/guide-plans";
+import { organizationLandings } from "@/data/organization";
 import {
   articleSchema,
   categorySchema,
@@ -25,22 +23,32 @@ export interface CatalogRepository {
   articles(): readonly Article[];
 }
 
+const publishedProducts = validatePilotCatalog(pilotProducts).flatMap(
+  (row) => projectPilot(row) ?? [],
+);
+const showDevelopmentDemos =
+  process.env.NODE_ENV === "development" &&
+  process.env.FINDVORA_DEMO_CATALOG === "true";
 const availableProducts = productSchema
   .array()
   .parse(
-    process.env.NODE_ENV === "development"
+    showDevelopmentDemos
       ? [...publishedProducts, ...demoProducts]
       : publishedProducts,
   )
   .filter(
     (product) =>
       product.editorialStatus === "published" ||
-      (process.env.NODE_ENV === "development" &&
-        product.editorialStatus === "demo"),
+      (showDevelopmentDemos && product.editorialStatus === "demo"),
   );
 const validCategories = categorySchema.array().parse(categories);
 const validMerchants = merchantSchema.array().parse(merchants);
-const validArticles = articleSchema.array().parse(articles);
+const validArticles = articleSchema
+  .array()
+  .parse([
+    ...articles,
+    ...guidePlans.flatMap((guide) => projectGuide(guide) ?? []),
+  ]);
 
 export const catalog: CatalogRepository = {
   products: () => availableProducts,
@@ -50,7 +58,24 @@ export const catalog: CatalogRepository = {
 };
 
 export const catalogView = {
+  editorialGuides: () =>
+    catalog
+      .articles()
+      .filter(({ categoryId }) =>
+        Object.hasOwn(organizationLandings, categoryId),
+      ),
+  commercialCategories: () =>
+    catalog
+      .categories()
+      .filter(({ id }) => Object.hasOwn(organizationLandings, id)),
+  hasVerifiedDeals: () =>
+    publishedProducts.some((product) =>
+      commercialOffers(product, catalog.merchants()).some(({ offer }) =>
+        verifiedDeal(offer),
+      ),
+    ),
   categoryHasContent: (categoryId: string) =>
+    Object.hasOwn(organizationLandings, categoryId) ||
     catalog.articles().some((article) => article.categoryId === categoryId) ||
     catalog
       .products()
@@ -72,11 +97,19 @@ export const catalogView = {
           categoryId,
           editorialStatus,
           updatedAt,
+          subcategory,
+          keywords,
+          brand,
+          images,
+          specifications,
+          pros,
+          cons,
+          useCases,
+          asin,
+          featured,
         } = product;
-        const merchantOffers = commercialOffers(
-          product,
-          catalog.merchants(),
-        ).map(({ merchant }) => ({
+        const offers = commercialOffers(product, catalog.merchants());
+        const merchantOffers = offers.map(({ merchant }) => ({
           merchantId: merchant.id,
           isActive: true,
         }));
@@ -88,7 +121,23 @@ export const catalogView = {
           categoryId,
           editorialStatus,
           updatedAt,
+          subcategory,
+          keywords,
+          brand,
+          images,
+          specifications,
+          pros,
+          cons,
+          useCases,
+          asin,
+          featured,
           merchantOffers,
+          cta: offers[0] && {
+            href: offers[0].href,
+            name: offers[0].merchant.name,
+            merchantId: offers[0].merchant.id,
+            sponsored: offers[0].sponsored,
+          },
         };
       }),
   merchants: () => catalog.merchants().map(({ id, name }) => ({ id, name })),

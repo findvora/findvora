@@ -1,51 +1,69 @@
-import Image from "next/image";
-import { BookOpen, ShieldCheck, Target, Zap } from "lucide-react";
-import { CategoryCard, ProductCard, StaticLink } from "@/components/ui";
+import {
+  EditorialScene,
+  approvedSceneImages,
+  type Scene,
+} from "@/components/editorial-scene";
+import { GuideCard, ProductCard, StaticLink } from "@/components/ui";
 import { metadata as pageMetadata, safeJsonLd } from "@/lib/seo";
 import { indexable, siteUrl } from "@/config/site";
-import { catalog } from "@/repositories/catalog";
-import "./home.css";
+import { catalog, catalogView } from "@/repositories/catalog";
+import { fitCalculatorPath } from "@/data/organization";
 
 export const metadata = pageMetadata(
-  "Discover more. Shop smarter.",
-  "Explore buying guides, product comparisons, and editorial recommendations for US shoppers.",
+  "Home Organization & Small-Space Storage",
+  "Discover practical home storage, small-kitchen organization, buying guides, and a free cabinet fit calculator.",
   "/",
+  true,
+  approvedSceneImages.home,
 );
 
-const buyingIdeas = [
+const topics: {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  scene: Scene;
+  action: string;
+}[] = [
   {
-    name: "Wireless headphones",
+    id: "under-sink",
+    title: "Under-Sink Storage",
     description:
-      "Explore audio options for work, travel, and everyday listening.",
-    photo: "headphones",
-    href: "/categories/electronics/",
+      "Make room for everyday supplies while keeping pipes, shutoff valves, and hinges accessible.",
+    href: "/categories/home-organization/#under-sink-organization",
+    scene: "under-sink",
+    action: "Explore Under-Sink Storage",
   },
   {
-    name: "Smartwatches",
-    description: "Start with the features that matter to your daily routine.",
-    photo: "watch",
-    href: "/categories/technology/",
+    id: "kitchen",
+    title: "Kitchen Organization",
+    description:
+      "Find a place for pantry staples, cookware, and lids so they’re easier to reach when you need them.",
+    href: "/categories/kitchen-solutions/",
+    scene: "kitchen",
+    action: "Explore Kitchen Solutions",
   },
   {
-    name: "Mechanical keyboards",
-    description: "Compare layouts and connectivity for your desk.",
-    photo: "keyboard",
-    href: "/guides/choose-a-keyboard/",
-  },
-  {
-    name: "Smart security cameras",
-    description: "Explore connected devices for your home.",
-    photo: "camera",
-    href: "/categories/smart-home/",
+    id: "small-space",
+    title: "Small Space Living",
+    description:
+      "Use the space you have more thoughtfully, starting with the items you reach for every day.",
+    href: "/categories/home-organization/#small-space-living",
+    scene: "small-space",
+    action: "Explore Small-Space Ideas",
   },
 ];
-
 export default function Home() {
   const categories = catalog.categories();
-  const products = catalog.products();
-  const articles = catalog.articles();
+  const picks = catalogView
+    .products()
+    .filter(
+      (product) => product.featured && product.editorialStatus === "published",
+    )
+    .slice(0, 4);
+  const guides = catalogView.editorialGuides();
   return (
-    <div className="home shell">
+    <div className="shell home">
       {indexable && (
         <script
           type="application/ld+json"
@@ -54,75 +72,75 @@ export default function Home() {
               "@type": "WebSite",
               name: "Findvora",
               url: siteUrl,
+              publisher: {
+                "@type": "Organization",
+                name: "Findvora",
+                url: siteUrl,
+                logo: new URL("/brand/logo.png", siteUrl).href,
+              },
             }),
           }}
         />
       )}
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-hero-art">
-          <Image
-            src="/brand/hero.webp"
-            alt=""
-            fill
-            sizes="(max-width: 700px) 100vw, 60vw"
-            preload
-          />
-        </div>
-        <div className="home-hero-copy">
-          <p className="eyebrow">Smart finds for everyday life</p>
-          <h1 id="home-title">
-            Discover more.
-            <br />
-            Shop <em>smarter.</em>
-          </h1>
+      <section className="storage-hero" aria-labelledby="home-title">
+        <div className="storage-hero-copy">
+          <p className="eyebrow">Home organization for everyday living</p>
+          <h1 id="home-title">A more organized home starts here.</h1>
           <p>
-            Product recommendations, buying guides, and comparisons to help you
-            choose with confidence.
+            Discover practical storage solutions, helpful buying guides, and
+            smarter ways to make the most of your space.
           </p>
-          <div className="home-actions">
-            <StaticLink className="button" href="/products/">
-              Explore Products
+          <div className="editorial-actions">
+            <StaticLink
+              className="button"
+              href="/categories/home-organization/"
+            >
+              Explore Storage Solutions
             </StaticLink>
-            <StaticLink className="button button-outline" href="/guides/">
-              <BookOpen size={17} aria-hidden="true" /> Browse Guides
+            <StaticLink
+              className="button secondary-button"
+              href={fitCalculatorPath}
+            >
+              Check Your Cabinet Fit
             </StaticLink>
           </div>
         </div>
+        <EditorialScene scene="home" priority />
       </section>
-
-      <section className="home-categories" aria-labelledby="home-categories">
-        <div className="section-heading">
-          <h2 id="home-categories">Explore by Category</h2>
-          <StaticLink className="text-link" href="/categories/">
-            View All Categories
-          </StaticLink>
-        </div>
-        <div className="category-grid">
-          {categories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
+      <section className="needs-index stack">
+        <h2>Shop by Your Needs</h2>
+        <nav aria-label="Storage needs">
+          {topics.map(({ id, title }) => (
+            <a href={`#${id}`} key={id}>
+              {title}
+            </a>
           ))}
-        </div>
+        </nav>
       </section>
-
-      <section aria-labelledby="home-picks">
-        <div className="section-heading">
-          <div>
-            <h2 id="home-picks">
-              {products.length ? "Featured Picks" : "Featured Shopping Topics"}
-            </h2>
-            <p>
-              {products.length
-                ? "A selection from the Findvora catalog."
-                : "Start with a category or buying guide."}
-            </p>
+      <div className="home-topics">
+        {topics.map(({ id, title, description, href, scene, action }) => (
+          <section className="editorial-topic" key={id} id={id}>
+            <EditorialScene scene={scene} />
+            <div className="stack">
+              <h2>{title}</h2>
+              <p>{description}</p>
+              <StaticLink className="text-link" href={href}>
+                {action}
+              </StaticLink>
+            </div>
+          </section>
+        ))}
+      </div>
+      {picks.length > 0 && (
+        <section className="stack">
+          <div className="section-heading">
+            <h2>Featured Products</h2>
+            <StaticLink className="text-link" href="/products/">
+              View Products
+            </StaticLink>
           </div>
-          <StaticLink className="text-link" href="/products/">
-            View All Products
-          </StaticLink>
-        </div>
-        {products.length ? (
-          <div className="home-pick-grid">
-            {products.slice(0, 4).map((product) => (
+          <div className="editorial-grid">
+            {picks.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -132,119 +150,41 @@ export default function Home() {
               />
             ))}
           </div>
-        ) : (
-          <div className="home-pick-grid">
-            {buyingIdeas.map(({ name, description, photo, href }) => (
-              <article className="topic-card" key={name}>
-                <div className="topic-photo">
-                  <Image
-                    src={`/brand/pick-${photo}.webp`}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 50vw, 25vw"
-                  />
-                </div>
-                <div className="topic-copy">
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <StaticLink
-                    href={href}
-                    className="topic-link"
-                    aria-label={`Explore ${name}`}
-                  >
-                    Explore Topic
-                  </StaticLink>
-                </div>
-              </article>
+        </section>
+      )}
+      <section className="editorial-band">
+        <div>
+          <h2>Cabinet Organizer Fit Calculator</h2>
+          <p>
+            Compare cabinet and organizer dimensions, including the extra space
+            you need to slide or lift an organizer out.
+          </p>
+        </div>
+        <StaticLink className="button" href={fitCalculatorPath}>
+          Open Calculator
+        </StaticLink>
+      </section>
+      {guides.length > 0 && (
+        <section className="stack">
+          <div className="section-heading">
+            <h2>Buying Guides</h2>
+            <StaticLink className="text-link" href="/guides/">
+              View All Guides
+            </StaticLink>
+          </div>
+          <div className="editorial-grid">
+            {guides.slice(0, 3).map((article) => (
+              <GuideCard
+                key={article.id}
+                article={article}
+                category={categories.find(
+                  ({ id }) => id === article.categoryId,
+                )}
+              />
             ))}
           </div>
-        )}
-      </section>
-
-      <div className="home-promos">
-        <section
-          className="home-promo promo-guides"
-          aria-labelledby="promo-guides"
-        >
-          <Image
-            src="/brand/guides.webp"
-            alt=""
-            fill
-            sizes="(max-width: 700px) 100vw, 30vw"
-          />
-          <div>
-            <p className="eyebrow">Buying guides</p>
-            <h2 id="promo-guides">
-              Make better
-              <br />
-              buying decisions
-            </h2>
-            <p>Know what to look for before you buy.</p>
-            <StaticLink className="button" href="/guides/">
-              Browse Guides
-            </StaticLink>
-          </div>
         </section>
-        <section
-          className="home-promo promo-compare"
-          aria-labelledby="promo-compare"
-        >
-          <div className="comparison-art" aria-hidden="true">
-            <Image
-              src="/brand/compare.webp"
-              alt=""
-              fill
-              sizes="(max-width: 700px) 60vw, 28vw"
-            />
-            <span>VS</span>
-          </div>
-          <div>
-            <p className="eyebrow">Product comparisons</p>
-            <h2 id="promo-compare">
-              Compare before
-              <br />
-              you buy
-            </h2>
-            <p>See key features and trade-offs side by side.</p>
-            <StaticLink className="button" href="/compare/">
-              Start Comparing
-            </StaticLink>
-          </div>
-        </section>
-      </div>
-
-      <section className="home-why" aria-labelledby="home-why">
-        <h2 id="home-why">Why Findvora?</h2>
-        <StaticLink href="/about/">
-          <Target aria-hidden="true" />
-          <span>
-            <strong>Curated recommendations</strong>
-            <small>See our editorial approach.</small>
-          </span>
-        </StaticLink>
-        <StaticLink href="/affiliate-disclosure/">
-          <ShieldCheck aria-hidden="true" />
-          <span>
-            <strong>Helpful and transparent</strong>
-            <small>See how affiliate links work.</small>
-          </span>
-        </StaticLink>
-        <StaticLink href="/guides/">
-          <Zap aria-hidden="true" />
-          <span>
-            <strong>Save time</strong>
-            <small>Start with a practical buying guide.</small>
-          </span>
-        </StaticLink>
-      </section>
-      <nav className="home-reading" aria-label="Recommended reading">
-        <strong>Recommended guides</strong>
-        {articles.map(({ slug, title }) => (
-          <StaticLink key={slug} href={`/guides/${slug}/`}>
-            {title}
-          </StaticLink>
-        ))}
-      </nav>
+      )}
     </div>
   );
 }

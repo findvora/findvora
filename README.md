@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:3000. Development includes four clearly marked demonstration products. Try searching for `keyboard`, filtering by Home Office, or comparing Compact Wireless Keyboard with Full-Size Wired Keyboard.
+Open http://localhost:3000 for the commercial preview. For isolated fixture testing, set `$env:FINDVORA_DEMO_CATALOG='true'` before starting the development server. Production builds exclude fixtures even if the flag is set.
 
 ## Verify and build
 
@@ -22,14 +22,19 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
-Serve `out/` with a static HTTP server for a production preview. The public export includes two buying guides and eight categories. Catalog, comparison, and deal sections show empty states until approved content is added. Format with `npm.cmd run format`.
+Serve `out/` with a static HTTP server or run `npx.cmd --no-install wrangler dev` after building. Try Home Organization, Kitchen Solutions, and the Cabinet Organizer Fit Calculator. Pilot products and editorial plans require approval, and development fixtures stay out of production.
 
 ## Configuration
 
-See [.env.example](.env.example). Set the canonical HTTPS origin and public editorial email before launch. All public variables are embedded at build time. Demo products are available only through `next dev`.
+See [.env.example](.env.example) and the deployment guide. Set the canonical origin for an indexed production build. Leave affiliate flags false and GA4 unset until authorized. Public variables are embedded at build time. The official contact is `findvora@gmail.com`.
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Affiliate compliance](docs/AFFILIATE_COMPLIANCE.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Content guidelines](docs/CONTENT_GUIDELINES.md)
+- [Product catalog](docs/PRODUCT_CATALOG.md)
+- [Analytics](docs/ANALYTICS.md)
+- [SEO](docs/SEO.md)
+- [Marketing](docs/MARKETING.md)
+- [Product scoring and research import](docs/PRODUCT_SCORING.md)

@@ -4,7 +4,7 @@
 
 Next.js App Router exports HTML, route payloads, and assets into `out/`. Server components build pages and metadata. Product, category, and article slugs are enumerated during build. Interactive clients read URL query parameters, so search and comparisons work on basic static hosts. Filter state is shareable and supports browser history.
 
-Zod schemas in `src/types/catalog.ts` define the product, offer, merchant, category, article, and affiliate-link contracts. The server-only catalog repository validates local records and controls their publication. `src/features` contains catalog filtering and merchant rules. Browser modules handle interaction and call a disabled analytics adapter.
+Zod schemas in `src/types/catalog.ts` define public catalog contracts. The server-only catalog repository reads local pilot records and guide plans, validates them, and emits only eligible projections. `src/features` contains publication rules, filtering, shopping tools, URL generation, scoring and research validation. Analytics is opt-in and disabled by default. Research import and campaign generation run locally.
 
 ## Database migration
 
@@ -29,4 +29,4 @@ The current locale and currency live in `src/config/site.ts`. A new market can i
 | Analytics                      | `track(event)` for site events through opt-in adapters. Search Console uses separate domain verification     |
 | Reporting                      | `buildReport(period, observations) → Report` with separate click and merchant-confirmed conversion metrics   |
 
-These are future boundaries. Keep acquisition, editorial approval, and deployment as distinct operations. Future GA4, Google Ads, and Microsoft Clarity adapters require explicit privacy and tracking configuration.
+Keep acquisition, editorial approval, and deployment as distinct operations. GA4 is optional and consent-gated. Future reports can join campaign events with authorized Associates exports while keeping clicks, orders, and confirmed revenue separate. Creators API and additional providers can implement the existing catalog source contract after eligibility and permissions are confirmed.

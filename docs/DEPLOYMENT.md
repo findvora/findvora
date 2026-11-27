@@ -35,8 +35,13 @@ The assets directory is `./out` in Wrangler. In **Settings → Build → Build v
 | `NEXT_PUBLIC_SITE_URL`                 | `https://shopfindvora.com` in production. Leave unset in previews to keep them out of search indexes. |
 | `NEXT_PUBLIC_AFFILIATES_ENABLED`       | `false` until Findvora authorizes activation.                                                         |
 | `NEXT_PUBLIC_AMAZON_ASSOCIATES_ACTIVE` | `false` until participation is active and Findvora authorizes activation.                             |
+| `NEXT_PUBLIC_GA4_MEASUREMENT_ID`       | Unset until an approved GA4 stream and consent configuration are ready.                               |
 
 In **Settings → Domains & Routes**, confirm the custom domain `shopfindvora.com` is assigned to the Worker. The canonical domain and public contact `findvora@gmail.com` are defined in `src/config/site.ts`. Rebuild after setting or changing a public build variable. Check HTTPS, redirects, the 404 page, response headers, sitemap and canonical URLs after publishing.
+
+The connected production branch may trigger automatic deployments. Push or deploy only after approval. To roll back, select the previous known-good version in **Deployments → Version History**, review active bindings and use the rollback action. Revert or correct the source or build configuration so the following build keeps the fix.
+
+Workers Builds on `main` uses the official origin when `NEXT_PUBLIC_SITE_URL` is unset or blank. It defaults both affiliate flags to true for this owner-authorized release, while honoring explicit values in Workers Builds. For a direct deployment, explicitly set the canonical URL and both affiliate flags to true in the build environment. GA4 remains unset. After publishing, verify the sitemap, robots.txt, the three new guides, and the product disclosures and links.
 
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) · [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Build image and Node version](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 

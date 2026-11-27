@@ -11,7 +11,13 @@ export default function DealsPage() {
   const offers = catalog.products().flatMap((product) =>
     commercialOffers(product, catalog.merchants()).map((entry) => ({
       ...entry,
-      product: { id: product.id, slug: product.slug, name: product.name },
+      product: {
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        asin: product.asin,
+        category: product.categoryId,
+      },
     })),
   );
   return (

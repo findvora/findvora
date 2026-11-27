@@ -1,5 +1,7 @@
 # Findvora visual reference
 
+Phase 03 uses original code-native illustrations in `src/components/storage-art.tsx` and the cabinet calculator page. They are editorial diagrams of generic storage concepts. They depict no specific pilot product. Use approved original or licensed photography for later product and editorial media.
+
 The supplied design reference is stored in [reference.png](reference.png). The official source logo is [logo.png](../../public/brand/logo.png). The cropped wordmark and favicon use the original artwork.
 
 The following editorial illustrations were created with the built-in ImageGen tool. They depict generic product types.

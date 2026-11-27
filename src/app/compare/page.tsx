@@ -1,4 +1,5 @@
 import { CompareClient } from "@/components/compare-client";
+import { CatalogEmpty } from "@/components/catalog-empty";
 import { PageIntro } from "@/components/ui";
 import { metadata as pageMetadata } from "@/lib/seo";
 import { catalog, catalogView } from "@/repositories/catalog";
@@ -15,7 +16,11 @@ export default function ComparePage() {
   return (
     <div className="shell page-content">
       <PageIntro title={title} description={description} />
-      <CompareClient products={catalogView.comparison()} />
+      {catalog.products().length > 1 ? (
+        <CompareClient products={catalogView.comparison()} />
+      ) : (
+        <CatalogEmpty mode="compare" />
+      )}
     </div>
   );
 }

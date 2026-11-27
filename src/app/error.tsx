@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { StaticLink } from "@/components/ui";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <div className="shell page-content">
@@ -10,9 +10,9 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           <button className="button" type="button" onClick={reset}>
             Try again
           </button>
-          <Link className="text-link" href="/">
+          <StaticLink className="text-link" href="/">
             Return home
-          </Link>
+          </StaticLink>
         </div>
       </div>
     </div>
